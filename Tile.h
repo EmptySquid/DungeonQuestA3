@@ -16,6 +16,10 @@ public:
 	Tile* EastNeighbour;
 	Tile* SouthNeighbour;
 	Tile* WestNeighbour;
+	float infinity = 1000;
+	float gScore;
+	float hScore;
+	float fScore;
 
 	//Functions
 	bool CompareColours(SDL_Color& _col1, SDL_Color& _col2);
