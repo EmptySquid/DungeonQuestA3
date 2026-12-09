@@ -16,9 +16,16 @@ public:
 	Tile* EastNeighbour;
 	Tile* SouthNeighbour;
 	Tile* WestNeighbour;
+	
 	float infinity = 1000;
+
+	//Distance so far ( total distance of current node )
 	float gScore;
+
+	//Heuristic distance ( Euclidean distance from target node )
 	float hScore;
+
+	//Total cost ( gScore + hScore )
 	float fScore;
 
 	//Functions

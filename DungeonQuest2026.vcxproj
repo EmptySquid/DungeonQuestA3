@@ -137,6 +137,7 @@
     <ClCompile Include="Enums.cpp" />
     <ClCompile Include="GameCharacter.cpp" />
     <ClCompile Include="JMC_SDLStarter.cpp" />
+    <ClCompile Include="Minotaur.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Tile.cpp" />
   </ItemGroup>
@@ -146,6 +147,7 @@
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="GameCharacter.h" />
+    <ClInclude Include="Minotaur.h" />
     <ClInclude Include="MoveContext.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Tile.h" />

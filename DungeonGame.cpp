@@ -27,6 +27,9 @@ void DungeonGame::Awake(SDL_Renderer* _renderer)
 	//Initialize the hero
 	this->Hero = new Player(Renderer, HeroSpritePath, TileSize);
 
+	this->Boss = new Minotaur(Renderer, MinotaurSpritePath, TileSize, this);
+	Boss->IsAlive = false;
+
 	// Loads Carpet Textures
 	for (int i = 0; i < TileTextureAmount; i++)
 	{
@@ -63,6 +66,8 @@ void DungeonGame::StartNewGame()
 	RandomizeDungeon();
 	LoadRoom(CurrentRoomX, CurrentRoomY);
 
+	//if(LoadRoom())
+
 	//Place the hero, then fill the room with goblins and pickups
 	Hero->MoveToTile(GetRandomFloorTile());
 	SpawnEnemies();
@@ -82,6 +87,12 @@ void DungeonGame::Update(double _deltaTime)
 
 	// 2. Run all of the goblins' move requests through the movement system
 	ProcessPendingMoves();
+	
+	if (Boss->IsAlive)
+	{
+		Boss->Update(_deltaTime);
+	}
+	
 
 	// 3. If the hero died this frame, start a fresh dungeon
 	if (!Hero->IsAlive)
@@ -163,6 +174,10 @@ void DungeonGame::Input(Direction _dir)
 			EnterNewRoom(_dir);
 			break;
 	}
+}
+
+void DungeonGame::AStar()
+{
 }
 
 void DungeonGame::RandomizeDungeon()
@@ -292,8 +307,18 @@ void DungeonGame::EnterNewRoom(Direction _dir)
 	std::cout << "Entered room " << CurrentRoomX << ", " << CurrentRoomY << "\n";
 
 	Hero->MoveToTile(GetTile(tileX, tileY));
-	SpawnEnemies();
-	SpawnPickups();
+
+	if (SDL_rand(minotaurSpawnChance) < 1)
+	{
+		SpawnMinotaur();
+		std::cout << "The Minotaur hunts you";
+	}
+
+	else
+	{
+		SpawnEnemies();
+		SpawnPickups();
+	}
 }
 
 void DungeonGame::SpawnEnemies()
@@ -454,6 +479,19 @@ void DungeonGame::ProcessPendingMoves()
 	PendingMoves.clear();
 }
 
+void DungeonGame::DeleteMinotaur()
+{
+
+}
+
+void DungeonGame::SpawnMinotaur()
+{
+	DeleteEnemies();
+	Boss->MoveToTile(GetEmptyFloorTile());
+	Boss->IsAlive = true;
+	
+}
+
 CombatResult DungeonGame::Fight(GameCharacter& _attacker, GameCharacter& _defender)
 {
 	CombatResult result = Undefined;
@@ -562,3 +600,4 @@ SDL_Texture* DungeonGame::GetPickupTexture(PickupType _pickup)
 	}
 	return nullptr;
 }
+

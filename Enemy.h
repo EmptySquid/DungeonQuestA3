@@ -16,6 +16,7 @@ public:
     float MoveEverySeconds = 2;
 
     Enemy(SDL_Renderer* _renderer, std::string _path, float _tileSize, DungeonGame* _game);
+
     void Update(double _deltaTime);
 
 private:

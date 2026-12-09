@@ -10,6 +10,7 @@
 #include "Enums.h"
 #include "MoveContext.h"
 #include "AIMoveRequest.h"
+#include "Minotaur.h"
 
 // Sprites
 const static std::string HeroSpritePath = "Sprites/Hero_no_sword.png";
@@ -17,6 +18,7 @@ const static std::string HeroSwordSpritePath = "Sprites/Hero_sword.png";
 const static std::string GoblinSpritePath = "Sprites/Enemy_orc_blue.png";
 const static std::string SwordPickupPath = "Sprites/Pickup_Sword.png";
 const static std::string PotionPickupPath = "Sprites/Pickup_Health.png";
+const static std::string MinotaurSpritePath = "Sprites/Minotaur.png";
 
 const static char* RoomFiles[]{ "Data/Rooms/Room01.bmp", "Data/Rooms/Room02.bmp", "Data/Rooms/Room03.bmp", "Data/Rooms/Room04.bmp", "Data/Rooms/Room05.bmp" };
 const int RoomFileAmount = sizeof(RoomFiles) / sizeof(RoomFiles[0]);	// Gets Room file array length
@@ -56,6 +58,10 @@ public:
 	int CurrentRoomX = NumRoomsX / 2;			// Start in the middle of the dungeon
 	int CurrentRoomY = NumRoomsY / 2;
 
+	Minotaur* Boss = nullptr;
+
+	int minotaurSpawnChance = 0;
+
 	float MoveCountDown;
 	float MoveEverySeconds = 2;
 
@@ -67,6 +73,11 @@ public:
 	void Update(double _deltaTime);
 	void Render();
 	void Input(Direction _dir);
+
+	//Pathfinding Algorithm
+	void AStar();
+
+	//void EuclideanEquation();
 
 	// Dungeon and rooms
 	void RandomizeDungeon();
@@ -86,6 +97,9 @@ public:
 	void MoveCharacter(GameCharacter* _character, Tile* _tile);
 	void AddPendingMove(AIMoveRequest _move);
 	void ProcessPendingMoves();
+
+	void DeleteMinotaur();
+	void SpawnMinotaur();
 
 	// Combat
 	CombatResult Fight(GameCharacter& _attacker, GameCharacter& _defender);
